@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study Bot - simple tools to help you revise, practise and organise your study notes.">
+  <title>Study Bot | Your study space</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Study Bot home">
+        <span class="brand-mark">S</span><span>study<span class="brand-light">bot</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="#chatbot" class="nav-link" data-section="chatbot"><span class="nav-icon">◉</span>Study chatbot</a>
+        <a href="#quiz" class="nav-link" data-section="quiz"><span class="nav-icon">▤</span>Quiz generator</a>
+        <a href="#flashcards" class="nav-link" data-section="flashcards"><span class="nav-icon">▣</span>Flashcards</a>
+        <a href="#notes" class="nav-link" data-section="notes"><span class="nav-icon">✎</span>Notes summariser</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon">✦</span><strong>Small steps add up.</strong><p>Choose one topic and give it your full attention.</p></div>
+        <div class="profile-row"><div class="avatar">S</div><div><strong>My study space</strong><small>Local workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Dashboard</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Saved on this device</span></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section active" id="dashboard">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Make today count.</h1><p class="muted">Everything you need to revise, practise and stay organised.</p></div>
+            <div class="date-chip" id="todayDate">Your study space</div>
+          </div>
+          <div class="hero-panel">
+            <div class="hero-copy"><span class="hero-tag">STUDY SMARTER</span><h2>One workspace.<br><em>Four ways to learn.</em></h2><p>Build your understanding with quick quizzes, flashcards, organised notes and a simple study helper.</p><button class="button button-light" data-go="quiz">Start a quiz <span>↗</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-book">✦<br><span>LEARN</span></div><div class="art-card card-a">✓ &nbsp; Revise</div><div class="art-card card-b">✎ &nbsp; Create</div><div class="art-spark">✳</div></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">YOUR TOOLKIT</p><h2>What are we working on?</h2></div><span class="muted small">Pick a tool to get started</span></div>
+          <div class="tool-grid">
+            <article class="tool-card accent-purple"><div class="tool-icon">◉</div><span class="card-kicker">ASK & EXPLORE</span><h3>Study chatbot</h3><p>Ask common study questions and get answers from a built-in response library.</p><button class="text-button" data-go="chatbot">Open chatbot <span>→</span></button></article>
+            <article class="tool-card accent-orange"><div class="tool-icon">▤</div><span class="card-kicker">TEST YOURSELF</span><h3>Quiz generator</h3><p>Practise with subject-based questions and check your results instantly.</p><button class="text-button" data-go="quiz">Create a quiz <span>→</span></button></article>
+            <article class="tool-card accent-green"><div class="tool-icon">▣</div><span class="card-kicker">ACTIVE RECALL</span><h3>Flashcards</h3><p>Review key terms, flip cards and track what you know.</p><button class="text-button" data-go="flashcards">Study flashcards <span>→</span></button></article>
+            <article class="tool-card accent-blue"><div class="tool-icon">✎</div><span class="card-kicker">GET ORGANISED</span><h3>Notes summariser</h3><p>Turn your notes into a shorter list of key points using simple text rules.</p><button class="text-button" data-go="notes">Organise notes <span>→</span></button></article>
+          </div>
+          <div class="dashboard-bottom">
+            <div class="panel progress-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Study overview</h3></div><span class="mini-icon">↗</span></div><div class="stats-grid"><div><strong id="quizCount">0</strong><span>Quizzes completed</span></div><div><strong id="averageScore">—</strong><span>Average score</span></div><div><strong id="cardsKnown">0</strong><span>Cards marked known</span></div></div><div class="activity-note" id="activityNote">Your activity will appear here as you use Study Bot.</div></div>
+            <div class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">QUICK ACCESS</p><h3>Recently used</h3></div></div><div id="recentTools" class="recent-list"><p class="empty-small">Your recently used tools will appear here.</p></div></div>
+          </div>
+          <p class="disclaimer">Study Bot works locally in your browser. Its chatbot and summariser use predefined responses and simple text-processing rules, not AI.</p>
+        </section>
+
+        <section class="page-section" id="chatbot">
+          <div class="page-intro"><p class="eyebrow">ASK & EXPLORE</p><h1>Study chatbot</h1><p class="muted">A simple study helper with a library of predefined answers.</p></div>
+          <div class="chat-layout">
+            <div class="panel chat-panel">
+              <div class="chat-header"><div class="bot-avatar">S</div><div><strong>Study Bot helper</strong><small><span class="status-dot"></span> Rule-based responses</small></div><button class="icon-button" id="clearChat" aria-label="Clear conversation" title="Clear conversation">↻</button></div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="message bot-message"><div class="message-avatar">S</div><div class="message-content"><p>Hi! I can help with common study questions. Try asking about revision, flashcards, quizzes or note-taking.</p><time>Study Bot</time></div></div></div>
+              <div class="suggestions"><span>TRY ASKING</span><button class="suggestion" data-question="How should I revise for a test?">How should I revise?</button><button class="suggestion" data-question="What is active recall?">What is active recall?</button><button class="suggestion" data-question="How do I make flashcards?">How do I make flashcards?</button></div>
+              <form class="chat-input-row" id="chatForm"><label class="sr-only" for="chatInput">Type your study question</label><input id="chatInput" type="text" placeholder="Type a study question..." maxlength="500" autocomplete="off"><button class="button button-primary" type="submit">Send <span>↑</span></button></form>
+            </div>
+            <aside class="panel info-panel"><div class="info-icon">ⓘ</div><h3>How this chatbot works</h3><p>This chatbot matches words in your message with a set of programmed topics.</p><ul><li>It uses predefined responses.</li><li>It does not understand context like an AI chatbot.</li><li>If it cannot match your question, it will ask you to try another wording.</li></ul><div class="info-callout">Tip: Keep questions short and include a topic keyword.</div></aside>
+          </div>
+        </section>
+
+        <section class="page-section" id="quiz">
+          <div class="page-intro"><p class="eyebrow">TEST YOURSELF</p><h1>Quiz generator</h1><p class="muted">Choose a topic, test your knowledge and review your answers.</p></div>
+          <div id="quizSetup" class="panel quiz-setup">
+            <div class="setup-title"><div class="large-icon orange">▤</div><div><h2>Build your practice quiz</h2><p class="muted">Questions come from the built-in question bank.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="quizSubject">Subject</label><select id="quizSubject"><option value="Science">Science</option><option value="Mathematics">Mathematics</option><option value="English">English</option></select></div>
+              <div class="field"><label for="quizDifficulty">Difficulty</label><select id="quizDifficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option></select></div>
+              <div class="field"><label for="quizAmount">Number of questions</label><select id="quizAmount"><option value="5">5 questions</option><option value="8">8 questions</option><option value="10">10 questions</option></select></div>
+            </div>
+            <div class="question-bank-note"><span>✦</span><div><strong>Practice mode</strong><p>Each quiz is shuffled. Your score and answer explanations appear at the end.</p></div></div>
+            <button class="button button-primary" id="startQuiz">Start quiz <span>→</span></button>
+            <p class="form-error" id="quizError" role="alert"></p>
+          </div>
+          <div id="quizPlay" class="panel quiz-play hidden">
+            <div class="quiz-topline"><span id="quizLabel">SCIENCE · PRACTICE</span><span id="quizProgressText">Question 1 of 5</span></div>
+            <div class="progress-track"><div id="quizProgressBar" class="progress-fill"></div></div>
+            <div class="question-meta"><span id="questionType">MULTIPLE CHOICE</span><span id="questionDifficulty">EASY</span></div>
+            <h2 id="questionText">Question text</h2>
+            <div id="answerArea" class="answer-area"></div>
+            <p class="form-error" id="answerError" role="alert"></p>
+            <div class="quiz-actions"><button class="button button-outline" id="quitQuiz">Exit quiz</button><button class="button button-primary" id="submitAnswer">Check answer <span>→</span></button><button class="button button-primary hidden" id="nextQuestion">Next question <span>→</span></button></div>
+            <div id="answerFeedback" class="answer-feedback hidden" aria-live="polite"></div>
+          </div>
+          <div id="quizResults" class="panel results-panel hidden">
+            <div class="result-symbol">✦</div><p class="eyebrow">QUIZ COMPLETED</p><h2 id="resultHeading">Nice work!</h2><div class="score-display"><strong id="resultScore">0/5</strong><span id="resultPercent">0%</span></div><p id="resultMessage" class="muted"></p><div id="resultReview" class="result-review"></div><div class="result-actions"><button class="button button-primary" id="retryQuiz">Try again <span>↻</span></button><button class="button button-outline" id="backQuizSetup">New quiz</button></div>
+          </div>
+        </section>
+
+        <section class="page-section" id="flashcards">
+          <div class="page-intro"><p class="eyebrow">ACTIVE RECALL</p><h1>Flashcards</h1><p class="muted">Flip each card, check your understanding and track your revision.</p></div>
+          <div class="panel flashcard-panel">
+            <div class="flashcard-toolbar"><div class="field"><label for="flashSubject">Choose a subject</label><select id="flashSubject"><option value="Science">Science</option><option value="Mathematics">Mathematics</option><option value="English">English</option></select></div><button class="button button-outline button-small" id="shuffleCards">⤨ Shuffle cards</button></div>
+            <div class="flash-progress-row"><span id="flashCounter">Card 1 of 5</span><span id="flashProgressText">0 marked · 0% reviewed</span></div><div class="progress-track"><div class="progress-fill" id="flashProgressBar"></div></div>
+            <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="flash-label" id="flashLabel">QUESTION</span><span class="flash-main" id="flashMain">What is an atom?</span><span class="flash-hint" id="flashHint">Click or press Enter to flip</span></button>
+            <div class="flash-controls"><button class="button button-outline" id="previousCard">← Previous</button><button class="button button-primary" id="nextCard">Next →</button></div>
+            <div class="mark-row"><span>How well did you know it?</span><button class="mark-button know" id="markKnow">✓ Know it</button><button class="mark-button revise" id="markRevise">↻ Need to revise</button></div>
+            <div class="flash-legend"><span><i class="legend-dot green"></i> Know it</span><span><i class="legend-dot orange-dot"></i> Need to revise</span><span><i class="legend-dot grey"></i> Not reviewed</span></div>
+          </div>
+        </section>
+
+        <section class="page-section" id="notes">
+          <div class="page-intro"><p class="eyebrow">GET ORGANISED</p><h1>Notes summariser</h1><p class="muted">Turn long notes into a shorter list of key points.</p></div>
+          <div class="notes-layout">
+            <div class="panel notes-editor"><div class="panel-heading"><div><p class="eyebrow">YOUR NOTES</p><h3>Paste or type your notes</h3></div><span class="save-indicator" id="saveIndicator">Not saved</span></div><label class="sr-only" for="notesInput">Your study notes</label><textarea id="notesInput" placeholder="Paste your class notes here...&#10;&#10;For example: Photosynthesis is the process plants use to make glucose. It requires light energy, water and carbon dioxide..."></textarea><div class="notes-meta"><span id="wordCount">0 words</span><span>Saved only in this browser</span></div><div class="notes-actions"><button class="button button-primary" id="summariseNotes">Create key points <span>→</span></button><button class="button button-outline" id="saveNotes">Save notes</button><button class="button button-ghost" id="clearNotes">Clear</button></div><p class="form-error" id="notesError" role="alert"></p></div>
+            <div class="panel summary-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR SUMMARY</p><h3>Key points</h3></div><span class="summary-icon">✧</span></div><div id="summaryOutput" class="summary-output"><div class="summary-empty"><span>✎</span><strong>Your summary will appear here.</strong><p>Add your notes, then select “Create key points”.</p></div></div><div class="summary-footer"><span id="summaryCount">No summary yet</span><button class="button button-outline button-small" id="copySummary" disabled>Copy summary</button></div></div>
+          </div>
+          <div class="method-note"><strong>About this summariser</strong><p>It selects sentences using simple text-processing rules, such as sentence length and keyword frequency. It does not understand meaning or context like an AI system, so always check the generated points against your original notes.</p></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
